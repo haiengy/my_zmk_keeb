@@ -1,5 +1,5 @@
 include:
   - board: xiao_ble/nrf52840/zmk
-    shield: corne_left
+    shield: test_4x2_left
   - board: xiao_ble/nrf52840/zmk
-    shield: corne_right
+    shield: test_4x2_right
