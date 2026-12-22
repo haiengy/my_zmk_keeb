@@ -1,1 +1,5 @@
+config SHIELD_TEST_4X2_LEFT
+    def_bool $(shields_list_contains,test_4x2_left)
 
+config SHIELD_TEST_4X2_RIGHT
+    def_bool $(shields_list_contains,test_4x2_right)
