@@ -1,0 +1,15 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                /* 左手: D0 D1 D2 D3        右手: D0 D1 D2 D3 */
+                &kp A &kp B &kp C &kp D     &kp E &kp F &kp G &kp H
+            >;
+        };
+    };
+};
