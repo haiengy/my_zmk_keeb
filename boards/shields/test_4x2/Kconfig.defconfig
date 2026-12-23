@@ -8,6 +8,13 @@ config ZMK_SPLIT_ROLE_CENTRAL
 
 endif
 
+if SHIELD_TEST_4X2_LEFT
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default n
+
+endif
+
 if SHIELD_TEST_4X2_LEFT || SHIELD_TEST_4X2_RIGHT
 
 config ZMK_SPLIT
