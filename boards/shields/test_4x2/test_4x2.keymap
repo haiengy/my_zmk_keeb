@@ -8,8 +8,8 @@
 
         default_layer {
             bindings = <
-                /* 左手: D0 D1 D2 D3        右手: D0 D1 D2 D3 */
-                &kp A &kp B &kp C &kp D    &kp E &kp F &kp G &kp H
+                /* 左手: D0 D1 D2 D3        右手: D0 D1 D2 D3 D4 D5 */
+                &kp 0 &kp 1 &kp 2 &kp 3    &kp 4 &kp 5 &kp 6 &kp 7 &kp 8 &kp 9
             >;
         };
     };
