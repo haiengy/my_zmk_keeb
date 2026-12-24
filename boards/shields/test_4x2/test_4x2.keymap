@@ -3,13 +3,33 @@
 #include <dt-bindings/zmk/bt.h>
 
 / {
+    macros {
+        /* 0番(Desktop)へ切替 ＋ 1番(Laptop)を切断 */
+        to_desktop: to_desktop {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <50>;
+            tap-ms = <50>;
+            bindings = <&bt BT_SEL 0>, <&bt BT_DISC 1>;
+        };
+
+        /* 1番(Laptop)へ切替 ＋ 0番(Desktop)を切断 */
+        to_laptop: to_laptop {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <50>;
+            tap-ms = <50>;
+            bindings = <&bt BT_SEL 1>, <&bt BT_DISC 0>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
             bindings = <
-                /* 左手: D0=プロファイル0(Desktop), D1=プロファイル1(Laptop), D2=BT_CLR, D3=3 */
-                &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_CLR  &kp N3
+                /* 左手: D0=Desktop排他切替, D1=Laptop排他切替, D2=2, D3=3 */
+                &to_desktop  &to_laptop  &kp N2  &kp N3
                 /* 右手: D0, D1, D2, D3, D4, D5 */
                 &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9
             >;
