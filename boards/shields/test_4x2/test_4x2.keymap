@@ -4,21 +4,21 @@
 
 / {
     macros {
-        /* 0番(Desktop)へ切替 ＋ 1番(Laptop)を切断 */
+        /* 0番(Desktop)へ切替 + 1番(Laptop)を切断 */
         to_desktop: to_desktop {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <50>;
-            tap-ms = <50>;
+            wait-ms = <150>;
+            tap-ms = <80>;
             bindings = <&bt BT_SEL 0>, <&bt BT_DISC 1>;
         };
 
-        /* 1番(Laptop)へ切替 ＋ 0番(Desktop)を切断 */
+        /* 1番(Laptop)へ切替 + 0番(Desktop)を切断 */
         to_laptop: to_laptop {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <50>;
-            tap-ms = <50>;
+            wait-ms = <150>;
+            tap-ms = <80>;
             bindings = <&bt BT_SEL 1>, <&bt BT_DISC 0>;
         };
     };
