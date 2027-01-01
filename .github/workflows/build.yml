@@ -56,12 +56,10 @@ jobs:
 
       - name: Build test_ball (XIAO BLE)
         env:
-          ZEPHYR_EXTRA_MODULES: "${{ github.workspace }}/config-repo;${{ github.workspace }}/zmk-workspace/zmk-pmw3610-driver"
+          EXTRA_ZEPHYR_MODULES: "${{ github.workspace }}/config-repo;${{ github.workspace }}/my_zmk_keeb/zmk-workspace/zmk-pmw3610-driver"
         run: |
           cd zmk-workspace
-          west list
-          ls -la zmk-pmw3610-driver || true
-          west build -s zmk/app -d build/test_ball -b xiao_ble/nrf52840/zmk -- \
+          west build -s zmk/app -d build/test_ball -b xiao_ble/nrf52840 -- \
             -DZMK_CONFIG="${GITHUB_WORKSPACE}/config-repo/config" \
             -DSHIELD=test_ball
 
