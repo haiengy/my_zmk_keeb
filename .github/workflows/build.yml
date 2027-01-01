@@ -1,4 +1,4 @@
-name: Build ZMK firmware
+name: Build ZMK firmware (custom west)
 
 on:
   push:
@@ -8,4 +8,51 @@ on:
 
 jobs:
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout user config
+        uses: actions/checkout@v4
+        with:
+          path: config-repo
+
+      - name: Cache west modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            zmk-workspace/.west
+            zmk-workspace/zmk
+            zmk-workspace/zephyr
+            zmk-workspace/modules
+            zmk-workspace/zmk-pmw3610-driver
+          key: zmk-west-${{ runner.os }}-${{ hashFiles('config-repo/config/west.yml') }}
+
+      - name: Setup Python & west
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install west
+        run: pip install --upgrade west
+
+      - name: West init & update
+        run: |
+          mkdir -p zmk-workspace
+          cd zmk-workspace
+          if [ ! -d .west ]; then
+            west init -l ../config-repo/config
+          fi
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+
+      - name: Build test_ball (XIAO BLE)
+        run: |
+          cd zmk-workspace
+          west build -s zmk/app -d build/test_ball -b xiao_ble/nrf52840/zmk -- \
+            -DZMK_CONFIG="${GITHUB_WORKSPACE}/config-repo/config" \
+            -DSHIELD=test_ball \
+            -DZMK_EXTRA_MODULES="${GITHUB_WORKSPACE}/config-repo;${PWD}/zmk-pmw3610-driver"
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: test_ball-xiao_ble
+          path: zmk-workspace/build/test_ball/zephyr/zmk.uf2
