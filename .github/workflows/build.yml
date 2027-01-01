@@ -39,8 +39,8 @@ jobs:
          rm -rf zmk-workspace config-repo/.west
          mkdir -p zmk-workspace
          cp -r config-repo/config zmk-workspace/config
-         west init -l zmk-workspace/config zmk-workspace
          cd zmk-workspace
+         west init -l config
          west update --fetch-opt=--filter=tree:0
          west zephyr-export
       
