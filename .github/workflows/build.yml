@@ -34,6 +34,10 @@ jobs:
       - name: Install west
         run: pip install --upgrade west
 
+      - name: Install west & dependencies
+        run: |
+          pip install --upgrade west pyelftools
+      
       - name: Install Zephyr SDK (ARM)
         run: |
           SDK_VER="0.16.9"
