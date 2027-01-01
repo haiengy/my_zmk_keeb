@@ -55,10 +55,10 @@ jobs:
           west zephyr-export
 
       - name: Build test_ball (XIAO BLE)
+        env:
+          ZEPHYR_EXTRA_MODULES: "${{ github.workspace }}/config-repo"
         run: |
           cd zmk-workspace
-          DRIVER_DIR=$(find . -maxdepth 3 -name "*pmw3610*" -type d | head -n 1)
-          echo "DRIVER_DIR=${DRIVER_DIR}"
           west build -s zmk/app -d build/test_ball -b xiao_ble/nrf52840 -- \
             -DZMK_CONFIG="${GITHUB_WORKSPACE}/config-repo/config" \
             -DSHIELD=test_ball
