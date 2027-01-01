@@ -48,25 +48,27 @@
         zmk,physical-layout = &physical_layout0;
     };
 
-    kscan0: kscan_mock {
-        compatible = "zmk,kscan-mock";
-        columns = <1>;
-        rows = <1>;
-        events = <0>;
-    };
-
-    default_transform: keymap_transform_0 {
+     default_transform: keymap_transform_0 {
         compatible = "zmk,matrix-transform";
         columns = <1>;
         rows = <1>;
         map = <RC(0,0)>;
     };
 
-    physical_layout0: physical_layout_0 {
-        compatible = "zmk,physical-layout";
-        display-name = "Default Layout";
-        transform = <&default_transform>;
-    };
+    kscan0: kscan_mock {
+    compatible = "zmk,kscan-mock";
+    status = "okay";
+    columns = <1>;
+    rows = <1>;
+    events = <0>;
+};
+
+physical_layout0: physical_layout_0 {
+    compatible = "zmk,physical-layout";
+    display-name = "Default Layout";
+    kscan = <&kscan0>;
+    transform = <&default_transform>;
+};
 
     trackball_listener {
         compatible = "zmk,input-listener";
