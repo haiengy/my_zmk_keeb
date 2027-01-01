@@ -7,10 +7,10 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: main # 警告が出る場合は動作確認済みのタグ/コミットハッシュへ固定
       import: app/west.yml
     - name: zmk-pmw3610-driver
       remote: badjeff
-      revision: main
+      revision: main # 必要に応じて固定
   self:
     path: config
