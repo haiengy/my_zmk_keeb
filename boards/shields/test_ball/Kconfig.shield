@@ -1,2 +1,2 @@
 config SHIELD_TEST_BALL
-    def_bool $(shields_contained_within,test_ball)
+    def_bool y
