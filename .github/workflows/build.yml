@@ -33,34 +33,37 @@ jobs:
 
       - name: Install west
         run: pip install --upgrade west
-        
+
       - name: Install Zephyr SDK (ARM)
         run: |
-         SDK_VER="0.16.9"
-         curl -fsSL "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v${SDK_VER}/zephyr-sdk-${SDK_VER}_linux-x86_64_minimal.tar.xz" -o /tmp/sdk.tar.xz
-         mkdir -p /opt
-         tar -xf /tmp/sdk.tar.xz -C /opt
-         /opt/zephyr-sdk-${SDK_VER}/setup.sh -t arm-zephyr-eabi -h -c
-         echo "ZEPHYR_SDK_INSTALL_DIR=/opt/zephyr-sdk-${SDK_VER}" >> "$GITHUB_ENV"
-         echo "ZEPHYR_TOOLCHAIN_VARIANT=zephyr" >> "$GITHUB_ENV"
-         
+          SDK_VER="0.16.9"
+          curl -fsSL "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v${SDK_VER}/zephyr-sdk-${SDK_VER}_linux-x86_64_minimal.tar.xz" -o /tmp/sdk.tar.xz
+          mkdir -p /opt
+          tar -xf /tmp/sdk.tar.xz -C /opt
+          /opt/zephyr-sdk-${SDK_VER}/setup.sh -t arm-zephyr-eabi -h -c
+          echo "ZEPHYR_SDK_INSTALL_DIR=/opt/zephyr-sdk-${SDK_VER}" >> "$GITHUB_ENV"
+          echo "ZEPHYR_TOOLCHAIN_VARIANT=zephyr" >> "$GITHUB_ENV"
+
       - name: West init & update
         run: |
-         rm -rf zmk-workspace config-repo/.west
-         mkdir -p zmk-workspace
-         cp -r config-repo/config zmk-workspace/config
-         cd zmk-workspace
-         west init -l config
-         west update --fetch-opt=--filter=tree:0
-         west zephyr-export
-      
+          rm -rf zmk-workspace config-repo/.west
+          mkdir -p zmk-workspace
+          cp -r config-repo/config zmk-workspace/config
+          cd zmk-workspace
+          west init -l config
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+
       - name: Build test_ball (XIAO BLE)
+        env:
+          ZEPHYR_EXTRA_MODULES: "${{ github.workspace }}/config-repo;${{ github.workspace }}/zmk-workspace/zmk-pmw3610-driver"
         run: |
           cd zmk-workspace
+          west list
+          ls -la zmk-pmw3610-driver || true
           west build -s zmk/app -d build/test_ball -b xiao_ble/nrf52840/zmk -- \
             -DZMK_CONFIG="${GITHUB_WORKSPACE}/config-repo/config" \
-            -DSHIELD=test_ball \
-            -DZMK_EXTRA_MODULES="${GITHUB_WORKSPACE}/config-repo;${PWD}/zmk-pmw3610-driver"
+            -DSHIELD=test_ball
 
       - name: Upload firmware
         uses: actions/upload-artifact@v4
