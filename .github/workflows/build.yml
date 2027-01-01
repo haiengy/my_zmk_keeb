@@ -33,7 +33,17 @@ jobs:
 
       - name: Install west
         run: pip install --upgrade west
-
+        
+      - name: Install Zephyr SDK (ARM)
+        run: |
+         SDK_VER="0.16.9"
+         curl -fsSL "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v${SDK_VER}/zephyr-sdk-${SDK_VER}_linux-x86_64_minimal.tar.xz" -o /tmp/sdk.tar.xz
+         mkdir -p /opt
+         tar -xf /tmp/sdk.tar.xz -C /opt
+         /opt/zephyr-sdk-${SDK_VER}/setup.sh -t arm-zephyr-eabi -h -c
+         echo "ZEPHYR_SDK_INSTALL_DIR=/opt/zephyr-sdk-${SDK_VER}" >> "$GITHUB_ENV"
+         echo "ZEPHYR_TOOLCHAIN_VARIANT=zephyr" >> "$GITHUB_ENV"
+         
       - name: West init & update
         run: |
          rm -rf zmk-workspace config-repo/.west
