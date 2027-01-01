@@ -33,15 +33,14 @@ jobs:
       - name: Install west
         run: pip install --upgrade west
 
-      - name: West init & update
-        run: |
-          mkdir -p zmk-workspace
-          cd zmk-workspace
-          if [ ! -d .west ]; then
-            west init -l ../config-repo/config
-          fi
-          west update --fetch-opt=--filter=tree:0
-          west zephyr-export
+    - name: West init & update
+      run: |
+      rm -rf zmk-workspace config-repo/.west
+      mkdir -p zmk-workspace
+      west init -l config-repo/config zmk-workspace
+      cd zmk-workspace
+      west update --fetch-opt=--filter=tree:0
+      west zephyr-export
 
       - name: Build test_ball (XIAO BLE)
         run: |
