@@ -53,7 +53,14 @@ jobs:
           west init -l config
           west update --fetch-opt=--filter=tree:0
           west zephyr-export
-
+          
+      - name: Patch upstream Kconfig warning (clueboard_california)
+        run: |
+          TARGET="zmk-workspace/zmk/app/boards/shields/clueboard_california/Kconfig.defconfig"
+          if [ -f "$TARGET" ]; then
+            sed -i '/ZMK_KSCAN_DIRECT_POLLING/d' "$TARGET"
+          fi
+      
       - name: Build test_ball (XIAO BLE)
         env:
           ZEPHYR_EXTRA_MODULES: "${{ github.workspace }}/config-repo"
