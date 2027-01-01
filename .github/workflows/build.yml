@@ -59,7 +59,7 @@ jobs:
           ZEPHYR_EXTRA_MODULES: "${{ github.workspace }}/config-repo"
         run: |
           cd zmk-workspace
-          west build -s zmk/app -d build/test_ball -b xiao_ble/nrf52840 -- \
+          west build -p -s zmk/app -d build/test_ball -b xiao_ble/nrf52840 -- \
             -DZMK_CONFIG="${GITHUB_WORKSPACE}/config-repo/config" \
             -DSHIELD=test_ball
 
