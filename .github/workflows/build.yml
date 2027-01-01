@@ -3,7 +3,7 @@ name: Build ZMK firmware (custom west)
 on:
   push:
     branches: [main]
-  pull_request:
+  pull_request: {}
   workflow_dispatch:
 
 jobs:
@@ -30,17 +30,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Install west
         run: pip install --upgrade west
 
-    - name: West init & update
-      run: |
-      rm -rf zmk-workspace config-repo/.west
-      mkdir -p zmk-workspace
-      west init -l config-repo/config zmk-workspace
-      cd zmk-workspace
-      west update --fetch-opt=--filter=tree:0
-      west zephyr-export
+      - name: West init & update
+        run: |
+          rm -rf zmk-workspace config-repo/.west
+          mkdir -p zmk-workspace
+          west init -l config-repo/config zmk-workspace
+          cd zmk-workspace
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
 
       - name: Build test_ball (XIAO BLE)
         run: |
