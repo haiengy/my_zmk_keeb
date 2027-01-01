@@ -1,0 +1,6 @@
+file_format: "1"
+id: test_ball
+name: Test Ball
+type: shield
+features:
+  - keys
