@@ -80,6 +80,7 @@ jobs:
           if [ "$RC" -ne 0 ]; then
              grep -n -C 8 "physical_layout\|kscan" build/test_ball/zephyr/zephyr.dts | head -n 80 || true
              grep -rn "DEVICE_DT_NAME_GET\|ord_13\|ORD_13" build/test_ball/zephyr/include/generated/ | head -n 40 || true
+             find build/test_ball -name "*kscan*.obj" || true
           fi
           exit "$RC"
 
