@@ -70,10 +70,18 @@ jobs:
           ZEPHYR_EXTRA_MODULES: "${{ github.workspace }}/config-repo"
         run: |
           cd zmk-workspace
+          set +e
           west build -p always -s zmk/app -d build/test_ball -b xiao_ble/nrf52840 -- \
             -DZMK_CONFIG="${GITHUB_WORKSPACE}/config-repo/config" \
             -DSHIELD=test_ball \
             -DEXTRA_DTC_OVERLAY_FILE="${GITHUB_WORKSPACE}/config-repo/config/test_ball.keymap"
+          RC=$?
+          set -e
+          if [ "$RC" -ne 0 ]; then
+            grep -n -C 5 "ord_13" build/test_ball/zephyr/zephyr.dts || true
+            grep -n -C 3 "DTS_ORD_13\|ord_13" build/test_ball/zephyr/include/generated/devicetree_generated.h || true
+          fi
+          exit "$RC"
 
       - name: Upload firmware
         uses: actions/upload-artifact@v4
