@@ -73,7 +73,6 @@ jobs:
           west build -p always -s zmk/app -d build/test_ball -b xiao_ble/nrf52840 -- \
             -DZMK_CONFIG="${GITHUB_WORKSPACE}/config-repo/config" \
             -DSHIELD=test_ball \
-            -DDTC_OVERLAY_FILE="${GITHUB_WORKSPACE}/config-repo/boards/shields/test_ball/test_ball.overlay" \
             -DEXTRA_DTC_OVERLAY_FILE="${GITHUB_WORKSPACE}/config-repo/config/test_ball.keymap"
 
       - name: Upload firmware
