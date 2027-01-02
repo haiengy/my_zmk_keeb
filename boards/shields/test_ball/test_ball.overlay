@@ -55,12 +55,12 @@
         map = <RC(0,0)>;
     };
 
-    kscan0: kscan_mock {
-    compatible = "zmk,kscan-mock";
-    status = "okay";
-    columns = <1>;
-    rows = <1>;
-    events = <0>;
+    kscan0: kscan_direct {
+    compatible = "zmk,kscan-gpio-direct";
+    wakeup-source;
+    input-gpios
+        = <&gpio0 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        ;
 };
 
 physical_layout0: physical_layout_0 {
