@@ -78,9 +78,8 @@ jobs:
           RC=$?
           set -e
           if [ "$RC" -ne 0 ]; then
-            find build/test_ball/zephyr -maxdepth 3 -name "*dts*" -o -name "*devicetree*" | sort
-            grep -n -C 5 "ord_13" build/test_ball/zephyr/zephyr.dts || true
-            grep -rn -C 2 "ord_13\|ORD_13" build/test_ball/zephyr/include/generated/ || true
+             grep -n -C 8 "physical_layout\|kscan" build/test_ball/zephyr/zephyr.dts | head -n 80 || true
+             grep -rn "DEVICE_DT_NAME_GET\|ord_13\|ORD_13" build/test_ball/zephyr/include/generated/ | head -n 40 || true
           fi
           exit "$RC"
 
